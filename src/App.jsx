@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import CareerHome from './pages/CareerHome'
 import WindowsSite from './pages/WindowsSite'
 
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
@@ -15,7 +16,8 @@ function PortfolioFallback() {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<WindowsSite />} />
+      <Route path="/" element={<CareerHome />} />
+      <Route path="/windows" element={<WindowsSite />} />
       <Route
         path="/3d-work"
         element={
