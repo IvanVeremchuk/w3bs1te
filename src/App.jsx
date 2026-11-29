@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import CareerHome from './pages/CareerHome'
 import WindowsSite from './pages/WindowsSite'
+import CaseStudy from './pages/CaseStudy'
 
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
 
@@ -18,6 +19,7 @@ function App() {
     <Routes>
       <Route path="/" element={<CareerHome />} />
       <Route path="/windows" element={<WindowsSite />} />
+      <Route path="/case-study" element={<CaseStudy />} />
       <Route
         path="/3d-work"
         element={

@@ -229,13 +229,17 @@ function Projects() {
               </p>
               <p className="mt-3 text-sm font-semibold text-accent">packetcheck.net ↗</p>
             </a>
-            <div className="rounded-2xl border-2 border-dashed border-line p-6">
+            <Link
+              to="/case-study"
+              className="group rounded-2xl bg-surface p-6 ring-1 ring-line transition-colors hover:ring-muted"
+            >
               <h3 className="text-xl font-semibold text-ink">Marketing case study</h3>
-              <p className="mt-3 leading-relaxed text-muted">
-                In progress: tracking and growing traffic to Pulse Dispatch with SEO, content and analytics. I&apos;ll
-                post the real numbers here, small or not.
+              <p className="mt-3 leading-relaxed text-ink">
+                Marketing Pulse Dispatch with a $0 budget: reels, search, listings and outreach, with the real numbers
+                and what I changed because of them.
               </p>
-            </div>
+              <p className="mt-3 text-sm font-semibold text-accent">Read the case study →</p>
+            </Link>
           </div>
         </div>
         <p className="mt-10 text-muted">
