@@ -290,6 +290,9 @@ function Contact() {
         <p className="mx-auto max-w-6xl text-sm text-muted">
           &copy; {new Date().getFullYear()} Ivan Veremchuk · Toronto, Ontario
         </p>
+        <p className="mx-auto mt-2 max-w-6xl text-xs text-muted">
+          This site uses Google Analytics (cookies) to count visits. No ads, and nothing is sold.
+        </p>
       </footer>
     </>
   )
