@@ -250,6 +250,10 @@ function Projects() {
           ·{' '}
           <Link to="/3d-work" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
             3D work
+          </Link>{' '}
+          ·{' '}
+          <Link to="/insurance" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
+            insurance (RIBO Level 1 study app)
           </Link>
         </p>
       </div>
