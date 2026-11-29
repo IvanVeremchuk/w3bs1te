@@ -235,7 +235,7 @@ function Projects() {
             >
               <h3 className="text-xl font-semibold text-ink">Marketing case study</h3>
               <p className="mt-3 leading-relaxed text-ink">
-                Marketing Pulse Dispatch with a $0 budget: reels, search, listings and outreach, with the real numbers
+                Marketing Pulse Dispatch for under $25: reels, search, listings and outreach, with the real numbers
                 and what I changed because of them.
               </p>
               <p className="mt-3 text-sm font-semibold text-accent">Read the case study →</p>

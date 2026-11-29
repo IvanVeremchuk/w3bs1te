@@ -78,7 +78,7 @@ export default function CaseStudy() {
         <article className="mx-auto max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">Marketing case study</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-            Marketing a new AI product with a $0 budget: what I did and what the numbers say
+            Marketing a new AI product for under $25: what I did and what the numbers say
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Pulse Dispatch is my own product: an AI receptionist that answers missed calls for small trade businesses
@@ -90,9 +90,9 @@ export default function CaseStudy() {
           <section className="mt-12">
             <h2 className="text-2xl font-semibold tracking-tight">The goal</h2>
             <p className="mt-3 leading-relaxed">
-              Get the first local businesses to try the product for free, using only free channels: social media,
-              search, listings and direct messages. The only money spent was on AI video (about $13 for a 3-part
-              drama, under $3 for a short ad) and $6.72 for one classifieds listing.
+              Get the first local businesses to try the product for free, using mostly free channels: social media,
+              search, listings and direct messages. The only money spent, about $22 in total, was on AI video (about
+              $13 for a 3-part drama, under $3 for a short ad) and $6.72 for one classifieds listing.
             </p>
           </section>
 
