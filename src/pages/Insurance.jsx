@@ -5,7 +5,8 @@ import { EMAIL, PHONE, PHONE_DISPLAY } from '../constants/contact'
 
 // For insurance employers (CSR, broker trainee, sales assistant). Keep it true: Ivan is STUDYING for the
 // RIBO Level 1 licence; change the status line only when he has actually passed.
-export const RIBO_APP_URL = 'https://ivanveremchuk.github.io/ribo-level1-prep/'
+// ReadyInCanada is Ivan's own site for free Canadian licence study kits; it links on to the RIBO app.
+export const RIBO_APP_URL = 'https://readyincanada.com/'
 
 const app = [
   '8 short lessons and a glossary of abbreviations',
@@ -75,7 +76,7 @@ export default function Insurance() {
               rel="noopener"
               className="mt-6 inline-block rounded-full bg-ink px-5 py-3 font-semibold text-page transition-opacity hover:opacity-90"
             >
-              Open the RIBO Level 1 study app ↗
+              Open the study app at readyincanada.com ↗
             </a>
             <p className="mt-4 text-sm text-muted">
               Not affiliated with or endorsed by RIBO. The questions are original practice questions, not real exam
