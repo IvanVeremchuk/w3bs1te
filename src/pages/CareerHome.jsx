@@ -19,12 +19,12 @@ const roles = [
   {
     title: 'Security',
     body: 'Licensed Ontario security guard. I have secured construction sites: patrols, access control and clear incident notes.',
-    points: ['Day shifts and mobile patrol', 'G licence and my own car', 'First Aid / CPR C'],
+    points: ['Day shifts and mobile patrol', 'G licence and my own car', 'First Aid / CPR C (renewing)'],
   },
   {
-    title: 'Sales and customer service',
+    title: 'Customer service and sales',
     body: 'In-store sales at Chatr Mobile: finding out what people need, explaining plans in plain words and closing the same day.',
-    points: ['Inside sales, showroom, booking', 'Remote, hybrid or in office', 'Comfortable on the phone'],
+    points: ['Counter, front desk and phone', 'Inside sales and appointment booking', 'In office or hybrid, west GTA'],
   },
   {
     title: 'Marketing and AI tools (entry level)',
@@ -96,17 +96,17 @@ function Hero() {
     <section id="top" className="px-4 pb-14 pt-8 md:px-8 md:pb-20 md:pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-accent">Open to work · Toronto and GTA</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-accent">Open to work · Etobicoke, Mississauga, Brampton</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl">
-            Reliable, licensed and quick to learn.
+            Licensed security guard. Customer service and sales.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink md:text-xl">
-            I&apos;m Ivan. I&apos;m a licensed security guard with a construction and sales background, and I
-            build small AI tools in my spare time.
+            I&apos;m Ivan, based in Etobicoke with my own car. Licensed Ontario security guard, with in-store sales
+            experience at Chatr Mobile and a construction background.
           </p>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            Looking for security (day shifts or mobile patrol), sales and customer service (remote or office),
-            and entry-level marketing roles. Open Work Permit: no sponsorship needed.
+            Looking for security guard work (day shifts or mobile patrol) and customer service or inside sales
+            roles. Available to start right away. Open Work Permit: no sponsorship needed.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
