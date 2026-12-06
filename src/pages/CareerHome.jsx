@@ -9,6 +9,7 @@ const PACKETCHECK_URL = 'https://packetcheck.net/?utm_source=ivanveremchuk.com&u
 const HIRE_SUBJECT = 'Job opportunity'
 
 const navLinks = [
+  { id: 'now', label: 'Now' },
   { id: 'roles', label: 'What I do' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
@@ -18,8 +19,8 @@ const navLinks = [
 const roles = [
   {
     title: 'Security',
-    body: 'Licensed Ontario security guard. I have secured construction sites: patrols, access control and clear incident notes.',
-    points: ['Day shifts and mobile patrol', 'G licence and my own car', 'First Aid / CPR C (renewing)'],
+    body: 'I have secured construction sites: patrols, access control and clear incident notes. My Ontario security guard licence expired in July 2025; renewal is in progress.',
+    points: ['Day shifts and mobile patrol', 'G licence and my own car', 'First Aid / CPR C expired July 2026, to redo'],
   },
   {
     title: 'Customer service and sales',
@@ -41,14 +42,98 @@ const experience = [
 ]
 
 const credentials = [
-  'Ontario Security Guard licence',
+  'Ontario Security Guard licence (expired July 2025, renewal in progress)',
   'CompTIA Security+ (2024)',
-  'First Aid / CPR C',
+  'First Aid / CPR C (expired July 2026)',
   'WHMIS (2026)',
   'Working at Heights (2024)',
   'Ontario G driver’s licence, own vehicle',
   'Diploma, Architecture and Design, Chernivtsi Polytechnic College (2017)',
 ]
+
+const UPDATED = 'December 5, 2026'
+
+const building = [
+  {
+    name: 'Pulse Dispatch',
+    href: 'https://www.pulsedispatchai.com/?utm_source=ivanveremchuk.com&utm_medium=referral',
+    what: 'An AI receptionist for small trade businesses in the GTA. It answers missed calls in the business’s name and texts the job to the owner.',
+    proven: 'It works on real calls: call the demo line (289) 914-3787 and try it.',
+    notYet: 'Nobody uses it yet: 0 paying clients and 0 free trials. My messages to businesses have had 0 replies so far.',
+  },
+  {
+    name: 'PacketCheck',
+    href: PACKETCHECK_URL,
+    what: 'A free 30-second scan that checks whether someone could be remotely accessing your computer.',
+    proven: 'It’s live and free at packetcheck.net.',
+    notYet: 'I don’t have usage numbers to share yet.',
+  },
+  {
+    name: 'Free RIBO Level 1 course',
+    href: 'https://readyincanada.com/ribo/',
+    what: 'A free study app for the Ontario insurance broker exam: 490 practice questions, a timed 115-question mock exam and about 7 hours of audio.',
+    proven: 'It’s live and free at readyincanada.com/ribo.',
+    notYet: 'I haven’t written the exam myself yet.',
+  },
+]
+
+const nextSteps = [
+  { date: 'Dec 7', text: 'First count: do question-first messages get more replies than messages with a link?' },
+  { date: 'Dec 21', text: 'RIBO Level 1 exam.' },
+  { date: 'Next', text: 'Pulse Dispatch: get the first 3 local businesses on a free 2-week trial. No date set yet.' },
+  { date: 'Next', text: 'Security licence: police check sent Dec 1; then renew online. Redo First Aid / CPR C in class.' },
+]
+
+function Now() {
+  return (
+    <section id="now" className="bg-surface px-4 py-14 transition-colors md:px-8 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Now</h2>
+        <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted">Updated {UPDATED}</p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
+          By day I work as a window installer. In the evenings I build small AI products. Here is what&apos;s working,
+          what isn&apos;t proven yet, and what&apos;s next. I only work with honest businesses.
+        </p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {building.map((b) => (
+            <article key={b.name} className="rounded-2xl bg-page p-6 ring-1 ring-line">
+              <h3 className="text-xl font-semibold text-ink">
+                <a href={b.href} target="_blank" rel="noopener" className="underline-offset-4 hover:text-accent hover:underline">
+                  {b.name} ↗
+                </a>
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink">{b.what}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                <span className="font-semibold text-ink">Proven: </span>
+                {b.proven}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                <span className="font-semibold text-ink">Not yet: </span>
+                {b.notYet}
+              </p>
+            </article>
+          ))}
+        </div>
+        <h3 className="mt-10 text-xl font-semibold text-ink">Next steps</h3>
+        <ul className="mt-4 max-w-2xl space-y-3">
+          {nextSteps.map((s) => (
+            <li key={s.text} className="grid grid-cols-[4rem_1fr] gap-4 leading-relaxed">
+              <span className="font-semibold tabular-nums text-muted">{s.date}</span>
+              <span className="text-ink">{s.text}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-muted">
+          The marketing numbers behind this, with dates, are in the{' '}
+          <Link to="/case-study" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
+            case study
+          </Link>
+          .
+        </p>
+      </div>
+    </section>
+  )
+}
 
 function scrollToId(event, id) {
   const el = document.getElementById(id)
@@ -98,15 +183,14 @@ function Hero() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">Open to work · Etobicoke, Mississauga, Brampton</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl">
-            Licensed security guard. Customer service and sales.
+            Security guard. Customer service and sales.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink md:text-xl">
-            I&apos;m Ivan, based in Etobicoke with my own car. Licensed Ontario security guard, with in-store sales
-            experience at Chatr Mobile and a construction background.
+            I&apos;m Ivan, based in Etobicoke with my own car. I&apos;ve worked as a security guard, in in-store sales at
+            Chatr Mobile and in construction. By day I work as a window installer.
           </p>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            Looking for security guard work (day shifts or mobile patrol) and customer service or inside sales
-            roles. Available to start right away. Open Work Permit: no sponsorship needed.
+            Open Work Permit: no sponsorship needed. What I&apos;m building and planning right now is just below.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -235,8 +319,8 @@ function Projects() {
             >
               <h3 className="text-xl font-semibold text-ink">Marketing case study</h3>
               <p className="mt-3 leading-relaxed text-ink">
-                Marketing Pulse Dispatch for under $25: reels, search, listings and outreach, with the real numbers
-                and what I changed because of them.
+                Marketing Pulse Dispatch for under $31: reels, search, listings and outreach, with the real numbers
+                (best reel 419 views, 0 paying clients so far) and what I changed because of them.
               </p>
               <p className="mt-3 text-sm font-semibold text-accent">Read the case study →</p>
             </Link>
@@ -321,6 +405,7 @@ function CareerHome() {
       <Header />
       <main>
         <Hero />
+        <Now />
         <Roles />
         <Experience />
         <Projects />

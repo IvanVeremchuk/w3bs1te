@@ -6,7 +6,7 @@ import { EMAIL, PHONE, PHONE_DISPLAY } from '../constants/contact'
 // For insurance employers (CSR, broker trainee, sales assistant). Keep it true: Ivan is STUDYING for the
 // RIBO Level 1 licence; change the status line only when he has actually passed.
 // ReadyInCanada is Ivan's own site for free Canadian licence study kits; it links on to the RIBO app.
-export const RIBO_APP_URL = 'https://readyincanada.com/'
+export const RIBO_APP_URL = 'https://readyincanada.com/ribo/'
 
 const app = [
   '8 short lessons and a glossary of abbreviations',
@@ -27,7 +27,7 @@ const fit = [
   },
   {
     title: 'Careful and reliable',
-    body: 'Licensed Ontario security guard: clear incident notes, rules followed, on time. CompTIA Security+ too.',
+    body: 'Worked as an Ontario security guard: clear incident notes, rules followed, on time. CompTIA Security+ too.',
   },
 ]
 
@@ -55,8 +55,9 @@ export default function Insurance() {
             Studying for the RIBO Level 1 licence, open to insurance roles in the GTA
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            I&apos;m preparing for the RIBO Level 1 (entry-level general insurance broker) exam and looking for a
-            customer service, sales assistant or broker trainee role in Toronto, Mississauga or the GTA.
+            I&apos;m preparing for the RIBO Level 1 (entry-level general insurance broker) exam on December 21, 2026.
+            Once licensed, I&apos;m open to a customer service, sales assistant or broker trainee role in Toronto,
+            Mississauga or the GTA.
           </p>
 
           <section className="mt-12">
@@ -76,7 +77,7 @@ export default function Insurance() {
               rel="noopener"
               className="mt-6 inline-block rounded-full bg-ink px-5 py-3 font-semibold text-page transition-opacity hover:opacity-90"
             >
-              Open the study app at readyincanada.com ↗
+              Open the study app at readyincanada.com/ribo ↗
             </a>
             <p className="mt-4 text-sm text-muted">
               Not affiliated with or endorsed by RIBO. The questions are original practice questions, not real exam
