@@ -1,139 +1,106 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import ThemeToggle from '../components/ThemeToggle'
-import PulseDispatchCard from '../components/windows/PulseDispatchCard'
-import { EMAIL, PHONE, PHONE_DISPLAY } from '../constants/contact'
+import { EMAIL, PHONE, PHONE_DISPLAY, CLIENT_PHONE, CLIENT_PHONE_DISPLAY } from '../constants/contact'
 
+// Keep every line true and dated. Facts as of UPDATED; change them when they change.
+const UPDATED = 'December 8, 2026'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ivan-ver'
+const PULSE_URL = 'https://www.pulsedispatchai.com/?utm_source=ivanveremchuk.com&utm_medium=referral'
 const PACKETCHECK_URL = 'https://packetcheck.net/?utm_source=ivanveremchuk.com&utm_medium=referral'
-const HIRE_SUBJECT = 'Job opportunity'
+const RIBO_URL = 'https://readyincanada.com/ribo/'
+const SAMPLES_URL = 'https://www.instagram.com/pulsedispatchai/'
+const JOB_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Job opportunity')}`
+const CLIENT_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Video or receptionist for my business')}`
 
 const navLinks = [
+  { id: 'hire', label: 'Hire me' },
+  { id: 'services', label: 'For businesses' },
   { id: 'now', label: 'Now' },
-  { id: 'roles', label: 'What I do' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ]
 
-const roles = [
+const openTo = [
   {
-    title: 'Security',
-    body: 'I have secured construction sites: patrols, access control and clear incident notes. My Ontario security guard licence expired in July 2025; renewal is in progress.',
-    points: ['Day shifts and mobile patrol', 'G licence and my own car', 'First Aid / CPR C expired July 2026, to redo'],
+    title: 'Window, door and framing jobs',
+    body: 'Installer at Panes Window in 2026 and house framer in 2025. Working at Heights and WHMIS, G licence, own car and tools.',
   },
   {
-    title: 'Customer service and sales',
-    body: 'In-store sales at Chatr Mobile: finding out what people need, explaining plans in plain words and closing the same day.',
-    points: ['Counter, front desk and phone', 'Inside sales and appointment booking', 'In office or hybrid, west GTA'],
+    title: 'Sales and customer service',
+    body: 'In-store sales at Chatr Mobile: finding out what people need and closing the same day. Writing the RIBO Level 1 insurance exam in December 2026.',
   },
   {
-    title: 'Marketing and AI tools (entry level)',
-    body: 'I built and launched my own product website and listed it on software directories. I use AI tools every day and learn new software fast.',
-    points: ['Junior marketing or coordinator roles', 'Website, content and listings', 'Learning Google Ads and Analytics'],
+    title: 'Remote AI builder',
+    body: 'I build and ship working products with AI coding tools (Claude Code): websites, a phone AI, a study app. Three are live, listed below.',
   },
 ]
 
 const experience = [
-  { year: '2026', role: 'Window installer', org: 'Panes Window', detail: 'Commercial and residential windows and doors: install, glazing, sealing and trim.' },
+  { year: '2026', role: 'Window installer', org: 'Panes Window', detail: 'Commercial and residential windows and doors: install, glazing, sealing and trim. The job ended in December 2026.' },
   { year: '2025', role: 'Renovation and construction framer', org: 'Belarta Carpentry', detail: 'Framed full houses with a lead carpenter, from foundation to roof.' },
   { year: '2024', role: 'Security guard', org: 'Pinnacle Security Services', detail: 'Secured construction sites against unauthorized access.' },
   { year: '2023', role: 'Sales and customer associate', org: 'Chatr Mobile', detail: 'Guided customers to the right plan, closed same-day activations, handled transactions.' },
 ]
 
-const credentials = [
-  'Ontario Security Guard licence (expired July 2025, renewal in progress)',
-  'CompTIA Security+ (2024)',
-  'First Aid / CPR C (expired July 2026)',
-  'WHMIS (2026)',
-  'Working at Heights (2024)',
-  'Ontario G driver’s licence, own vehicle',
-  'Diploma, Architecture and Design, Chernivtsi Polytechnic College (2017)',
-]
-
-const UPDATED = 'December 5, 2026'
-
-const building = [
+const built = [
   {
     name: 'Pulse Dispatch',
-    href: 'https://www.pulsedispatchai.com/?utm_source=ivanveremchuk.com&utm_medium=referral',
-    what: 'An AI receptionist for small trade businesses in the GTA. It answers missed calls in the business’s name and texts the job to the owner.',
-    proven: 'It works on real calls: call the demo line (289) 914-3787 and try it.',
-    notYet: 'Nobody uses it yet: 0 paying clients and 0 free trials. My messages to businesses have had 0 replies so far.',
+    href: PULSE_URL,
+    what: 'An AI receptionist for small trade businesses: answers missed calls in the business’s name and texts the job to the owner.',
+    status: 'Works on real calls (demo line below). No paying clients yet.',
+  },
+  {
+    name: 'RIBO Level 1 study app',
+    href: RIBO_URL,
+    what: 'A free app for the Ontario insurance broker exam: 490 practice questions, a timed mock exam and about 7 hours of AI-narrated audio.',
+    status: 'Live and free at readyincanada.com.',
   },
   {
     name: 'PacketCheck',
     href: PACKETCHECK_URL,
     what: 'A free 30-second scan that checks whether someone could be remotely accessing your computer.',
-    proven: 'It’s live and free at packetcheck.net.',
-    notYet: 'I don’t have usage numbers to share yet.',
+    status: 'Live and free at packetcheck.net.',
+  },
+]
+
+const credentials = [
+  'Ontario security guard licence: renewal in progress',
+  'RIBO Level 1: writing the exam in December 2026',
+  'CompTIA Security+ (2024)',
+  'WHMIS (2026), Working at Heights (2024)',
+  'First Aid / CPR C: expired July 2026, to redo',
+  'Ontario G driver’s licence, own car',
+  'Diploma, Architecture and Design (2017)',
+  'Open Work Permit: no sponsorship needed',
+]
+
+const services = [
+  {
+    name: 'AI ad videos and voiceovers',
+    prices: ['$150 for one video', '$450 a month for 4 videos', '$40 for a voiceover only'],
+    body: 'Short vertical videos for Reels, TikTok, Facebook and YouTube Shorts, made from your photos, clips and text, with an AI voiceover and captions. You see a draft before anything is posted, and you get one round of changes. All voices are AI voices and are labelled as AI.',
+    link: { href: SAMPLES_URL, label: 'Samples: the videos I made for my own product ↗' },
   },
   {
-    name: 'Free RIBO Level 1 course',
-    href: 'https://readyincanada.com/ribo/',
-    what: 'A free study app for the Ontario insurance broker exam: 490 practice questions, a timed 115-question mock exam and about 7 hours of audio.',
-    proven: 'It’s live and free at readyincanada.com/ribo.',
-    notYet: 'I haven’t written the exam myself yet.',
+    name: 'AI phone receptionist',
+    prices: ['From $129 a month'],
+    body: 'Pulse Dispatch answers the calls you miss on site, in your business’s name, and texts you the job. Call the demo line (289) 914-3787 to hear it. It’s new: no paying clients yet.',
+    link: { href: PULSE_URL, label: 'pulsedispatchai.com ↗' },
+  },
+  {
+    name: 'Window and door replacement',
+    prices: ['From $150 a window, labour'],
+    body: 'Burlington, Milton and Caledon only. Same-size windows and doors on the ground floor, foggy glass units and small repairs.',
+    route: { to: '/windows', label: 'Prices and towns →' },
   },
 ]
 
-const nextSteps = [
-  { date: 'Dec 7', text: 'First count: do question-first messages get more replies than messages with a link?' },
-  { date: 'Dec 21', text: 'RIBO Level 1 exam.' },
-  { date: 'Next', text: 'Pulse Dispatch: get the first 3 local businesses on a free 2-week trial. No date set yet.' },
-  { date: 'Next', text: 'Security licence: police check sent Dec 1; then renew online. Redo First Aid / CPR C in class.' },
+const now = [
+  { date: 'Dec 2026', text: 'My window installer job ended. Interviewing for installer and sales jobs, and applying for remote AI-builder work.' },
+  { date: 'Dec 8', text: 'Started offering AI ad videos to small businesses; first ads posted on Facebook.' },
+  { date: 'Dec 21', text: 'RIBO Level 1 insurance exam.' },
+  { date: 'Next', text: 'Security licence: police check sent Dec 1, then I renew online. First Aid / CPR C: redo in class.' },
 ]
-
-function Now() {
-  return (
-    <section id="now" className="bg-surface px-4 py-14 transition-colors md:px-8 md:py-20">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Now</h2>
-        <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted">Updated {UPDATED}</p>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
-          By day I work as a window installer. In the evenings I build small AI products. Here is what&apos;s working,
-          what isn&apos;t proven yet, and what&apos;s next. I only work with honest businesses.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {building.map((b) => (
-            <article key={b.name} className="rounded-2xl bg-page p-6 ring-1 ring-line">
-              <h3 className="text-xl font-semibold text-ink">
-                <a href={b.href} target="_blank" rel="noopener" className="underline-offset-4 hover:text-accent hover:underline">
-                  {b.name} ↗
-                </a>
-              </h3>
-              <p className="mt-3 leading-relaxed text-ink">{b.what}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Proven: </span>
-                {b.proven}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Not yet: </span>
-                {b.notYet}
-              </p>
-            </article>
-          ))}
-        </div>
-        <h3 className="mt-10 text-xl font-semibold text-ink">Next steps</h3>
-        <ul className="mt-4 max-w-2xl space-y-3">
-          {nextSteps.map((s) => (
-            <li key={s.text} className="grid grid-cols-[4rem_1fr] gap-4 leading-relaxed">
-              <span className="font-semibold tabular-nums text-muted">{s.date}</span>
-              <span className="text-ink">{s.text}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-muted">
-          The marketing numbers behind this, with dates, are in the{' '}
-          <Link to="/case-study" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
-            case study
-          </Link>
-          .
-        </p>
-      </div>
-    </section>
-  )
-}
 
 function scrollToId(event, id) {
   const el = document.getElementById(id)
@@ -143,9 +110,14 @@ function scrollToId(event, id) {
   window.history.pushState(null, '', `#${id}`)
 }
 
+const btn = 'inline-flex h-12 items-center justify-center rounded-full px-6 font-semibold transition-transform duration-150 active:scale-[0.97]'
+const btnMain = `${btn} bg-accent text-accent-ink hover:opacity-90`
+const btnSecond = `${btn} bg-ink/[0.07] text-ink hover:bg-ink/[0.12]`
+const textLink = 'font-semibold text-accent underline-offset-4 hover:underline'
+
 function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-50 bg-page/95 transition-colors">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 md:px-8">
         <a href="#top" onClick={(e) => scrollToId(e, 'top')} className="whitespace-nowrap text-lg font-semibold tracking-tight text-ink">
           Ivan Veremchuk
@@ -164,11 +136,8 @@ function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-2">
           <ThemeToggle />
-          <a
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(HIRE_SUBJECT)}`}
-            className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-accent px-4 text-[15px] font-semibold text-accent-ink transition-transform duration-150 active:scale-95"
-          >
-            Email me
+          <a href="#contact" onClick={(e) => scrollToId(e, 'contact')} className={`${btnMain} h-11 px-4 text-[15px]`}>
+            Contact
           </a>
         </div>
       </div>
@@ -178,168 +147,183 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="px-4 pb-14 pt-8 md:px-8 md:pb-20 md:pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-accent">Open to work · Etobicoke, Mississauga, Brampton</p>
-          <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl">
-            Security guard. Customer service and sales.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink md:text-xl">
-            I&apos;m Ivan, based in Etobicoke with my own car. I&apos;ve worked as a security guard, in in-store sales at
-            Chatr Mobile and in construction. By day I work as a window installer.
-          </p>
-          <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            Open Work Permit: no sponsorship needed. What I&apos;m building and planning right now is just below.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(HIRE_SUBJECT)}`}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-accent-ink transition-transform duration-150 active:scale-[0.97]"
-            >
-              Email {EMAIL}
-            </a>
-            <a
-              href={`tel:${PHONE}`}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-surface px-6 font-semibold text-ink ring-1 ring-line transition-transform duration-150 hover:ring-muted active:scale-[0.97]"
-            >
-              Call {PHONE_DISPLAY}
-            </a>
-          </div>
-        </div>
+    <section id="top" className="px-4 pb-16 pt-8 md:px-8 md:pb-28 md:pt-20">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 md:grid-cols-[11rem_1fr] md:gap-12">
         <img
           src="/images/6~2.jpg"
           alt="Ivan Veremchuk"
           width="484"
           height="605"
           fetchpriority="high"
-          className="mx-auto aspect-[4/5] w-56 rounded-2xl object-cover ring-1 ring-line md:w-full md:max-w-sm"
+          className="aspect-[4/5] w-28 rounded-2xl object-cover md:mt-2 md:w-44"
         />
+        <div>
+          <h1 className="text-[2.75rem] font-semibold leading-[1] tracking-tight text-ink md:text-7xl">
+            Installer and AI builder.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink md:text-xl">
+            I&apos;m Ivan, a window installer in Etobicoke, open to new work since my job ended this month. I also
+            make AI ad videos and an AI phone receptionist for small businesses.
+          </p>
+          <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
+            <a
+              href="#hire"
+              onClick={(e) => scrollToId(e, 'hire')}
+              className="group rounded-2xl bg-surface p-5 transition-transform duration-150 active:scale-[0.98]"
+            >
+              <span className="block text-lg font-semibold text-ink">Hiring?</span>
+              <span className="mt-1 block leading-snug text-ink">Installer, sales or remote AI work</span>
+              <span className="mt-3 block font-semibold text-accent group-hover:underline">See my experience →</span>
+            </a>
+            <a
+              href="#services"
+              onClick={(e) => scrollToId(e, 'services')}
+              className="group rounded-2xl bg-surface p-5 transition-transform duration-150 active:scale-[0.98]"
+            >
+              <span className="block text-lg font-semibold text-ink">Small business?</span>
+              <span className="mt-1 block leading-snug text-ink">AI ad videos from $150</span>
+              <span className="mt-3 block font-semibold text-accent group-hover:underline">See what I make →</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
 }
 
-function Roles() {
+function Hire() {
   return (
-    <section id="roles" className="px-4 py-14 md:px-8 md:py-20">
+    <section id="hire" className="bg-surface px-4 py-16 transition-colors md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">What I can do for you</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {roles.map((role) => (
-            <article key={role.title} className="rounded-2xl bg-surface p-6 ring-1 ring-line">
-              <h3 className="text-xl font-semibold text-ink">{role.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink">{role.body}</p>
-              <ul className="mt-4 space-y-1.5 text-sm text-muted">
-                {role.points.map((p) => (
-                  <li key={p} className="flex gap-2">
-                    <span aria-hidden="true" className="text-accent">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
+        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Hire me</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
+          Full time, from now. West GTA in person, or remote for AI work.
+        </p>
+
+        <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          {openTo.map((o) => (
+            <div key={o.title}>
+              <h3 className="text-xl font-semibold text-ink">{o.title}</h3>
+              <p className="mt-2 leading-relaxed text-ink">{o.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-14">
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-ink">Experience</h3>
+            <ol className="mt-6 space-y-6">
+              {experience.map((job) => (
+                <li key={job.role} className="grid grid-cols-[3.5rem_1fr] gap-4">
+                  <span className="pt-0.5 font-semibold tabular-nums text-muted">{job.year}</span>
+                  <div>
+                    <p className="font-semibold text-ink">
+                      {job.role} <span className="font-normal text-muted">· {job.org}</span>
+                    </p>
+                    <p className="mt-1 leading-relaxed text-ink">{job.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-ink">Licences and training</h3>
+            <ul className="mt-6 space-y-3">
+              {credentials.map((c) => (
+                <li key={c} className="leading-relaxed text-ink">{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink">What I built on my own</h3>
+        <ul className="mt-6 space-y-4">
+          {built.map((b) => (
+            <li key={b.name} className="grid gap-2 rounded-2xl bg-page p-5 md:grid-cols-[14rem_1fr] md:gap-8 md:p-6">
+              <a href={b.href} target="_blank" rel="noopener" className="text-lg font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">
+                {b.name} ↗
+              </a>
+              <div>
+                <p className="leading-relaxed text-ink">{b.what}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{b.status}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-ink">
+          How I marketed Pulse Dispatch for under $31, with the real numbers:{' '}
+          <Link to="/case-study" className={textLink}>case study</Link>.
+        </p>
+
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={JOB_MAIL} className={btnMain}>Email me about a job</a>
+          <p className="text-muted">Resume on request, or call {PHONE_DISPLAY}.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section id="services" className="px-4 py-16 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">For small businesses</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
+          Prices are plus HST. Call or text me, tell me about your business, and I&apos;ll tell you what I can do.
+        </p>
+        <div className="mt-10 space-y-12 md:space-y-14">
+          {services.map((s) => (
+            <article key={s.name} className="grid gap-4 md:grid-cols-[1fr_1.6fr] md:gap-14">
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight text-ink">{s.name}</h3>
+                <ul className="mt-3 space-y-1">
+                  {s.prices.map((p) => (
+                    <li key={p} className="text-lg font-semibold tabular-nums text-accent">{p}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-lg leading-relaxed text-ink">{s.body}</p>
+                {s.link && (
+                  <a href={s.link.href} target="_blank" rel="noopener" className={`mt-3 inline-block ${textLink}`}>
+                    {s.link.label}
+                  </a>
+                )}
+                {s.route && (
+                  <Link to={s.route.to} className={`mt-3 inline-block ${textLink}`}>
+                    {s.route.label}
+                  </Link>
+                )}
+              </div>
             </article>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="bg-surface px-4 py-14 transition-colors md:px-8 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr] md:gap-14">
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Experience</h2>
-          <ol className="mt-8 space-y-6">
-            {experience.map((job) => (
-              <li key={job.role} className="grid grid-cols-[4rem_1fr] gap-4">
-                <span className="pt-0.5 font-semibold tabular-nums text-muted">{job.year}</span>
-                <div>
-                  <p className="font-semibold text-ink">
-                    {job.role} <span className="font-normal text-muted">· {job.org}</span>
-                  </p>
-                  <p className="mt-1 leading-relaxed text-muted">{job.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Licences and training</h2>
-          <ul className="mt-8 space-y-3">
-            {credentials.map((c) => (
-              <li key={c} className="flex gap-2 leading-relaxed text-ink">
-                <span aria-hidden="true" className="text-accent">•</span>
-                {c}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+          <a href={`tel:${CLIENT_PHONE}`} className={btnMain}>Call or text {CLIENT_PHONE_DISPLAY}</a>
+          <a href={CLIENT_MAIL} className={btnSecond}>Email me</a>
         </div>
       </div>
     </section>
   )
 }
 
-function Projects() {
+function Now() {
   return (
-    <section id="projects" className="px-4 py-14 md:px-8 md:py-20">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Projects</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          Things I built and launched on my own time. They show how I learn, write and get things finished.
-        </p>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl bg-surface p-6 ring-1 ring-line">
-            <h3 className="text-xl font-semibold text-ink">Pulse Dispatch</h3>
-            <p className="mt-3 leading-relaxed text-ink">
-              Small trade businesses lose jobs when they miss calls on site. I built an AI receptionist that answers
-              in the business&apos;s name and texts each job to the owner. I wrote the website, set up the phone
-              line and listed it on software directories. It&apos;s an early side project, not yet earning.
-            </p>
-            <PulseDispatchCard />
-          </div>
-          <div className="flex flex-col gap-6">
-            <a
-              href={PACKETCHECK_URL}
-              target="_blank"
-              rel="noopener"
-              className="group rounded-2xl bg-surface p-6 ring-1 ring-line transition-colors hover:ring-muted"
-            >
-              <h3 className="text-xl font-semibold text-ink">PacketCheck</h3>
-              <p className="mt-3 leading-relaxed text-ink">
-                A free 30-second scan that checks whether someone could be remotely accessing your computer.
-              </p>
-              <p className="mt-3 text-sm font-semibold text-accent">packetcheck.net ↗</p>
-            </a>
-            <Link
-              to="/case-study"
-              className="group rounded-2xl bg-surface p-6 ring-1 ring-line transition-colors hover:ring-muted"
-            >
-              <h3 className="text-xl font-semibold text-ink">Marketing case study</h3>
-              <p className="mt-3 leading-relaxed text-ink">
-                Marketing Pulse Dispatch for under $31: reels, search, listings and outreach, with the real numbers
-                (best reel 419 views, 0 paying clients so far) and what I changed because of them.
-              </p>
-              <p className="mt-3 text-sm font-semibold text-accent">Read the case study →</p>
-            </Link>
-          </div>
+    <section id="now" className="bg-surface px-4 py-16 transition-colors md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.6fr] md:gap-14">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Now</h2>
+          <p className="mt-3 text-muted">Updated {UPDATED}</p>
         </div>
-        <p className="mt-10 text-muted">
-          Also:{' '}
-          <Link to="/windows" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
-            window and door install
-          </Link>{' '}
-          ·{' '}
-          <Link to="/3d-work" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
-            3D work
-          </Link>{' '}
-          ·{' '}
-          <Link to="/insurance" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
-            insurance (RIBO Level 1 study app)
-          </Link>
-        </p>
+        <ul className="space-y-4">
+          {now.map((s) => (
+            <li key={s.text} className="grid grid-cols-[5rem_1fr] gap-4 text-lg leading-relaxed">
+              <span className="font-semibold tabular-nums text-muted">{s.date}</span>
+              <span className="text-ink">{s.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -348,43 +332,43 @@ function Projects() {
 function Contact() {
   return (
     <>
-      <section id="contact" className="bg-surface px-4 py-14 transition-colors md:px-8 md:py-20">
+      <section id="contact" className="px-4 py-16 md:px-8 md:py-28">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Let&apos;s talk</h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink">
-            Hiring for security, sales, customer service or a junior marketing role? Email or call me. Resume on request.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(HIRE_SUBJECT)}`}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-accent-ink transition-transform duration-150 active:scale-[0.97]"
-            >
-              {EMAIL}
-            </a>
-            <a
-              href={`tel:${PHONE}`}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-page px-6 font-semibold text-ink ring-1 ring-line transition-transform duration-150 hover:ring-muted active:scale-[0.97]"
-            >
-              {PHONE_DISPLAY}
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-page px-6 font-semibold text-ink ring-1 ring-line transition-transform duration-150 hover:ring-muted active:scale-[0.97]"
-            >
-              LinkedIn ↗
-            </a>
+          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Contact</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+            <div>
+              <h3 className="text-xl font-semibold text-ink">About a job</h3>
+              <p className="mt-2 leading-relaxed text-ink">Email is best. Resume on request.</p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href={JOB_MAIL} className={btnMain}>{EMAIL}</a>
+                <a href={`tel:${PHONE}`} className={btnSecond}>{PHONE_DISPLAY}</a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener" className={btnSecond}>LinkedIn ↗</a>
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-ink">For your business</h3>
+              <p className="mt-2 leading-relaxed text-ink">Call or text. If I can&apos;t pick up, my AI assistant takes a message.</p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href={`tel:${CLIENT_PHONE}`} className={btnMain}>{CLIENT_PHONE_DISPLAY}</a>
+                <a href={CLIENT_MAIL} className={btnSecond}>Email</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      <footer className="px-4 py-8 md:px-8">
-        <p className="mx-auto max-w-6xl text-sm text-muted">
-          &copy; {new Date().getFullYear()} Ivan Veremchuk · Toronto, Ontario
-        </p>
-        <p className="mx-auto mt-2 max-w-6xl text-xs text-muted">
-          This site uses Google Analytics (cookies) to count visits. No ads, and nothing is sold.
-        </p>
+      <footer className="bg-surface px-4 py-10 transition-colors md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-2xl font-semibold tracking-tight text-ink">Ivan Veremchuk</p>
+          <p className="mt-2 text-sm text-muted">
+            Etobicoke, Toronto ·{' '}
+            <Link to="/insurance" className="underline-offset-4 hover:text-accent hover:underline">insurance</Link> ·{' '}
+            <Link to="/case-study" className="underline-offset-4 hover:text-accent hover:underline">case study</Link> ·{' '}
+            <Link to="/3d-work" className="underline-offset-4 hover:text-accent hover:underline">3D hobby work</Link>
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            This site uses Google Analytics (cookies) to count visits. No ads, and nothing is sold.
+          </p>
+        </div>
       </footer>
     </>
   )
@@ -401,14 +385,13 @@ function CareerHome() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-page text-ink transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-page text-ink transition-colors">
       <Header />
       <main>
         <Hero />
+        <Hire />
+        <Services />
         <Now />
-        <Roles />
-        <Experience />
-        <Projects />
         <Contact />
       </main>
     </div>

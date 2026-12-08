@@ -66,14 +66,11 @@ function Footer() {
               <div>
                 <h2 className="text-3xl font-bold mb-4 text-ink">About</h2>
                 <p className="text-muted mb-6 leading-relaxed">
-                  I work as a <strong>window installation subcontractor</strong> in{' '}
-                  <strong>Mississauga</strong> and the Greater Toronto Area. I take on installation
-                  jobs and keep developing my skills on site. The 3D work on this page is from a
-                  personal hobby — I am not taking 3D commissions.
+                  I&apos;m a window installer and AI builder in Etobicoke. The 3D work on this page is
+                  from a personal hobby: I am not taking 3D commissions.
                 </p>
                 <p className="text-muted mb-6">
-                  For installation, windows purchase, or hire, email me using the contact details
-                  here or on the main site.
+                  For jobs, AI videos or window work, see the main site or email me.
                 </p>
               </div>
             </div>
