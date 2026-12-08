@@ -14,8 +14,8 @@ const JOB_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Job opportunity'
 const CLIENT_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Video or receptionist for my business')}`
 
 const navLinks = [
-  { id: 'hire', label: 'Hire me' },
-  { id: 'services', label: 'For businesses' },
+  { id: 'hire', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'now', label: 'Now' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -27,11 +27,11 @@ const openTo = [
   },
   {
     title: 'Sales and customer service',
-    body: 'In-store sales at Chatr Mobile: finding out what people need and closing the same day. Writing the RIBO Level 1 insurance exam in December 2026.',
+    body: 'In-store sales at Chatr Mobile. Writing the RIBO Level 1 insurance exam in December 2026.',
   },
   {
     title: 'Remote AI builder',
-    body: 'I build and ship working products with AI coding tools (Claude Code): websites, a phone AI, a study app. Three are live, listed below.',
+    body: 'I build small products with AI coding tools (Claude Code). Three are live, listed below.',
   },
 ]
 
@@ -47,7 +47,7 @@ const built = [
     name: 'Pulse Dispatch',
     href: PULSE_URL,
     what: 'An AI receptionist for small trade businesses: answers missed calls in the business’s name and texts the job to the owner.',
-    status: 'Works on real calls (demo line below). No paying clients yet.',
+    status: 'Works on real calls. No paying clients yet.',
   },
   {
     name: 'RIBO Level 1 study app',
@@ -77,14 +77,14 @@ const credentials = [
 const services = [
   {
     name: 'AI ad videos and voiceovers',
-    prices: ['$150 for one video', '$450 a month for 4 videos', '$40 for a voiceover only'],
-    body: 'Short vertical videos for Reels, TikTok, Facebook and YouTube Shorts, made from your photos, clips and text, with an AI voiceover and captions. You see a draft before anything is posted, and you get one round of changes. All voices are AI voices and are labelled as AI.',
-    link: { href: SAMPLES_URL, label: 'Samples: the videos I made for my own product ↗' },
+    prices: ['$150 a video · $450 a month for 4 · $40 voiceover only'],
+    body: 'Short vertical videos for Reels, TikTok, Facebook and YouTube Shorts, made from your photos and text, with an AI voiceover and captions. You see a draft first. The voices are AI and labelled as AI.',
+    link: { href: SAMPLES_URL, label: 'Samples I made for my own product ↗' },
   },
   {
     name: 'AI phone receptionist',
     prices: ['From $129 a month'],
-    body: 'Pulse Dispatch answers the calls you miss on site, in your business’s name, and texts you the job. Call the demo line (289) 914-3787 to hear it. It’s new: no paying clients yet.',
+    body: 'Pulse Dispatch answers the calls you miss, in your business’s name, and texts you the job. Demo line: (289) 914-3787. It’s new, with no paying clients yet.',
     link: { href: PULSE_URL, label: 'pulsedispatchai.com ↗' },
   },
   {
@@ -97,7 +97,7 @@ const services = [
 
 const now = [
   { date: 'Dec 2026', text: 'My window installer job ended. Interviewing for installer and sales jobs, and applying for remote AI-builder work.' },
-  { date: 'Dec 8', text: 'Started offering AI ad videos to small businesses; first ads posted on Facebook.' },
+  { date: 'Dec 8', text: 'Started offering AI videos to small businesses.' },
   { date: 'Dec 21', text: 'RIBO Level 1 insurance exam.' },
   { date: 'Next', text: 'Security licence: police check sent Dec 1, then I renew online. First Aid / CPR C: redo in class.' },
 ]
@@ -110,36 +110,33 @@ function scrollToId(event, id) {
   window.history.pushState(null, '', `#${id}`)
 }
 
-const btn = 'inline-flex h-12 items-center justify-center rounded-full px-6 font-semibold transition-transform duration-150 active:scale-[0.97]'
-const btnMain = `${btn} bg-accent text-accent-ink hover:opacity-90`
-const btnSecond = `${btn} bg-ink/[0.07] text-ink hover:bg-ink/[0.12]`
-const textLink = 'font-semibold text-accent underline-offset-4 hover:underline'
+const btnMain =
+  'inline-flex h-11 items-center justify-center rounded-full bg-accent px-5 font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90'
+const textLink = 'font-medium text-accent underline-offset-4 hover:underline'
+const h2 = 'text-2xl font-semibold tracking-tight text-ink md:text-3xl'
+const h3 = 'text-lg font-semibold text-ink'
+const section = 'px-4 py-12 md:px-8 md:py-20'
 
 function Header() {
   return (
     <header className="sticky top-0 z-50 bg-page/95 transition-colors">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 md:px-8">
-        <a href="#top" onClick={(e) => scrollToId(e, 'top')} className="whitespace-nowrap text-lg font-semibold tracking-tight text-ink">
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4 md:px-8">
+        <a href="#top" onClick={(e) => scrollToId(e, 'top')} className="whitespace-nowrap font-semibold text-ink">
           Ivan Veremchuk
         </a>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="ml-auto flex items-center gap-4 md:gap-6">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={(e) => scrollToId(e, link.id)}
-              className="text-[15px] font-medium text-ink transition-colors hover:text-accent"
+              className={`text-[15px] text-ink transition-colors hover:text-accent ${link.id === 'contact' ? '' : 'hidden md:inline'}`}
             >
               {link.label}
             </a>
           ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 md:ml-2">
           <ThemeToggle />
-          <a href="#contact" onClick={(e) => scrollToId(e, 'contact')} className={`${btnMain} h-11 px-4 text-[15px]`}>
-            Contact
-          </a>
-        </div>
+        </nav>
       </div>
     </header>
   )
@@ -147,44 +144,32 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="px-4 pb-16 pt-8 md:px-8 md:pb-28 md:pt-20">
-      <div className="mx-auto grid max-w-6xl items-start gap-6 md:grid-cols-[11rem_1fr] md:gap-12">
+    <section id="top" className="px-4 pb-12 pt-8 md:px-8 md:pb-20 md:pt-16">
+      <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-start md:gap-10">
         <img
           src="/images/6~2.jpg"
           alt="Ivan Veremchuk"
           width="484"
           height="605"
           fetchpriority="high"
-          className="aspect-[4/5] w-28 rounded-2xl object-cover md:mt-2 md:w-44"
+          className="aspect-[4/5] w-24 shrink-0 rounded-xl object-cover md:w-32"
         />
         <div>
-          <h1 className="text-[2.75rem] font-semibold leading-[1] tracking-tight text-ink md:text-7xl">
-            Installer and AI builder.
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-ink md:text-4xl">
+            Window installer and AI builder
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink md:text-xl">
-            I&apos;m Ivan, a window installer in Etobicoke, open to new work since my job ended this month. I also
-            make AI ad videos and an AI phone receptionist for small businesses.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
+            I&apos;m Ivan, from Etobicoke. My installer job ended this month and I&apos;m looking for work. I also
+            make AI videos and a phone answering tool for small businesses.
           </p>
-          <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
-            <a
-              href="#hire"
-              onClick={(e) => scrollToId(e, 'hire')}
-              className="group rounded-2xl bg-surface p-5 transition-transform duration-150 active:scale-[0.98]"
-            >
-              <span className="block text-lg font-semibold text-ink">Hiring?</span>
-              <span className="mt-1 block leading-snug text-ink">Installer, sales or remote AI work</span>
-              <span className="mt-3 block font-semibold text-accent group-hover:underline">See my experience →</span>
+          <p className="mt-5 flex flex-col gap-2 sm:flex-row sm:gap-6">
+            <a href="#hire" onClick={(e) => scrollToId(e, 'hire')} className={textLink}>
+              Hiring? My experience →
             </a>
-            <a
-              href="#services"
-              onClick={(e) => scrollToId(e, 'services')}
-              className="group rounded-2xl bg-surface p-5 transition-transform duration-150 active:scale-[0.98]"
-            >
-              <span className="block text-lg font-semibold text-ink">Small business?</span>
-              <span className="mt-1 block leading-snug text-ink">AI ad videos from $150</span>
-              <span className="mt-3 block font-semibold text-accent group-hover:underline">See what I make →</span>
+            <a href="#services" onClick={(e) => scrollToId(e, 'services')} className={textLink}>
+              Small business? What I make →
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </section>
@@ -193,42 +178,42 @@ function Hero() {
 
 function Hire() {
   return (
-    <section id="hire" className="bg-surface px-4 py-16 transition-colors md:px-8 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Hire me</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
-          Full time, from now. West GTA in person, or remote for AI work.
+    <section id="hire" className={`bg-surface transition-colors ${section}`}>
+      <div className="mx-auto max-w-5xl">
+        <h2 className={h2}>Work I&apos;m looking for</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-ink">
+          Full time. In person in the west GTA, or remote for AI work.
         </p>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+        <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-10">
           {openTo.map((o) => (
             <div key={o.title}>
-              <h3 className="text-xl font-semibold text-ink">{o.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink">{o.body}</p>
+              <h3 className={h3}>{o.title}</h3>
+              <p className="mt-1 leading-relaxed text-ink">{o.body}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-16 grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-14">
+        <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-14">
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-ink">Experience</h3>
-            <ol className="mt-6 space-y-6">
+            <h3 className={h3}>Experience</h3>
+            <ol className="mt-4 space-y-5">
               {experience.map((job) => (
                 <li key={job.role} className="grid grid-cols-[3.5rem_1fr] gap-4">
-                  <span className="pt-0.5 font-semibold tabular-nums text-muted">{job.year}</span>
+                  <span className="tabular-nums text-muted">{job.year}</span>
                   <div>
-                    <p className="font-semibold text-ink">
-                      {job.role} <span className="font-normal text-muted">· {job.org}</span>
+                    <p className="text-ink">
+                      {job.role} <span className="text-muted">· {job.org}</span>
                     </p>
-                    <p className="mt-1 leading-relaxed text-ink">{job.detail}</p>
+                    <p className="mt-1 leading-relaxed text-muted">{job.detail}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight text-ink">Licences and training</h3>
-            <ul className="mt-6 space-y-3">
+            <h3 className={h3}>Licences and training</h3>
+            <ul className="mt-4 space-y-2">
               {credentials.map((c) => (
                 <li key={c} className="leading-relaxed text-ink">{c}</li>
               ))}
@@ -236,28 +221,25 @@ function Hire() {
           </div>
         </div>
 
-        <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink">What I built on my own</h3>
-        <ul className="mt-6 space-y-4">
+        <h3 className={`mt-12 ${h3}`}>Things I built</h3>
+        <ul className="mt-4 space-y-4">
           {built.map((b) => (
-            <li key={b.name} className="grid gap-2 rounded-2xl bg-page p-5 md:grid-cols-[14rem_1fr] md:gap-8 md:p-6">
-              <a href={b.href} target="_blank" rel="noopener" className="text-lg font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">
+            <li key={b.name} className="max-w-3xl leading-relaxed">
+              <a href={b.href} target="_blank" rel="noopener" className={textLink}>
                 {b.name} ↗
               </a>
-              <div>
-                <p className="leading-relaxed text-ink">{b.what}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{b.status}</p>
-              </div>
+              <span className="text-ink">: {b.what}</span> <span className="text-muted">{b.status}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-ink">
-          How I marketed Pulse Dispatch for under $31, with the real numbers:{' '}
+        <p className="mt-4 text-muted">
+          How I marketed Pulse Dispatch for under $31, with the numbers:{' '}
           <Link to="/case-study" className={textLink}>case study</Link>.
         </p>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
           <a href={JOB_MAIL} className={btnMain}>Email me about a job</a>
-          <p className="text-muted">Resume on request, or call {PHONE_DISPLAY}.</p>
+          <p className="text-muted">Resume on request.</p>
         </div>
       </div>
     </section>
@@ -266,32 +248,28 @@ function Hire() {
 
 function Services() {
   return (
-    <section id="services" className="px-4 py-16 md:px-8 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">For small businesses</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
-          Prices are plus HST. Call or text me, tell me about your business, and I&apos;ll tell you what I can do.
-        </p>
-        <div className="mt-10 space-y-12 md:space-y-14">
+    <section id="services" className={section}>
+      <div className="mx-auto max-w-5xl">
+        <h2 className={h2}>For small businesses</h2>
+        <p className="mt-3 text-muted">Prices are plus HST.</p>
+        <div className="mt-8 space-y-8">
           {services.map((s) => (
-            <article key={s.name} className="grid gap-4 md:grid-cols-[1fr_1.6fr] md:gap-14">
+            <article key={s.name} className="grid gap-2 md:grid-cols-[1fr_1.6fr] md:gap-14">
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight text-ink">{s.name}</h3>
-                <ul className="mt-3 space-y-1">
-                  {s.prices.map((p) => (
-                    <li key={p} className="text-lg font-semibold tabular-nums text-accent">{p}</li>
-                  ))}
-                </ul>
+                <h3 className={h3}>{s.name}</h3>
+                {s.prices.map((p) => (
+                  <p key={p} className="mt-1 tabular-nums text-muted">{p}</p>
+                ))}
               </div>
               <div>
-                <p className="text-lg leading-relaxed text-ink">{s.body}</p>
+                <p className="leading-relaxed text-ink">{s.body}</p>
                 {s.link && (
-                  <a href={s.link.href} target="_blank" rel="noopener" className={`mt-3 inline-block ${textLink}`}>
+                  <a href={s.link.href} target="_blank" rel="noopener" className={`mt-2 inline-block ${textLink}`}>
                     {s.link.label}
                   </a>
                 )}
                 {s.route && (
-                  <Link to={s.route.to} className={`mt-3 inline-block ${textLink}`}>
+                  <Link to={s.route.to} className={`mt-2 inline-block ${textLink}`}>
                     {s.route.label}
                   </Link>
                 )}
@@ -299,9 +277,9 @@ function Services() {
             </article>
           ))}
         </div>
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
           <a href={`tel:${CLIENT_PHONE}`} className={btnMain}>Call or text {CLIENT_PHONE_DISPLAY}</a>
-          <a href={CLIENT_MAIL} className={btnSecond}>Email me</a>
+          <a href={CLIENT_MAIL} className={textLink}>or email me</a>
         </div>
       </div>
     </section>
@@ -310,16 +288,16 @@ function Services() {
 
 function Now() {
   return (
-    <section id="now" className="bg-surface px-4 py-16 transition-colors md:px-8 md:py-24">
-      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.6fr] md:gap-14">
+    <section id="now" className={`bg-surface transition-colors ${section}`}>
+      <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_1.6fr] md:gap-14">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Now</h2>
-          <p className="mt-3 text-muted">Updated {UPDATED}</p>
+          <h2 className={h2}>Now</h2>
+          <p className="mt-2 text-muted">Updated {UPDATED}</p>
         </div>
-        <ul className="space-y-4">
+        <ul className="space-y-3">
           {now.map((s) => (
-            <li key={s.text} className="grid grid-cols-[5rem_1fr] gap-4 text-lg leading-relaxed">
-              <span className="font-semibold tabular-nums text-muted">{s.date}</span>
+            <li key={s.text} className="grid grid-cols-[5rem_1fr] gap-4 leading-relaxed">
+              <span className="tabular-nums text-muted">{s.date}</span>
               <span className="text-ink">{s.text}</span>
             </li>
           ))}
@@ -332,42 +310,41 @@ function Now() {
 function Contact() {
   return (
     <>
-      <section id="contact" className="px-4 py-16 md:px-8 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">Contact</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+      <section id="contact" className={section}>
+        <div className="mx-auto max-w-5xl">
+          <h2 className={h2}>Contact</h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-14">
             <div>
-              <h3 className="text-xl font-semibold text-ink">About a job</h3>
-              <p className="mt-2 leading-relaxed text-ink">Email is best. Resume on request.</p>
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={JOB_MAIL} className={btnMain}>{EMAIL}</a>
-                <a href={`tel:${PHONE}`} className={btnSecond}>{PHONE_DISPLAY}</a>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener" className={btnSecond}>LinkedIn ↗</a>
-              </div>
+              <h3 className={h3}>About a job</h3>
+              <p className="mt-2 leading-relaxed text-ink">
+                Email <a href={JOB_MAIL} className={textLink}>{EMAIL}</a>
+              </p>
+              <p className="mt-1 leading-relaxed text-muted">
+                or call <a href={`tel:${PHONE}`} className="underline-offset-4 hover:text-accent hover:underline">{PHONE_DISPLAY}</a> ·{' '}
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener" className="underline-offset-4 hover:text-accent hover:underline">
+                  LinkedIn ↗
+                </a>
+              </p>
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-ink">For your business</h3>
-              <p className="mt-2 leading-relaxed text-ink">Call or text. If I can&apos;t pick up, my AI assistant takes a message.</p>
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={`tel:${CLIENT_PHONE}`} className={btnMain}>{CLIENT_PHONE_DISPLAY}</a>
-                <a href={CLIENT_MAIL} className={btnSecond}>Email</a>
-              </div>
+              <h3 className={h3}>For your business</h3>
+              <p className="mt-2 leading-relaxed text-ink">
+                Call or text <a href={`tel:${CLIENT_PHONE}`} className={textLink}>{CLIENT_PHONE_DISPLAY}</a>
+              </p>
+              <p className="mt-1 leading-relaxed text-muted">If I can&apos;t pick up, an AI assistant takes a message.</p>
             </div>
           </div>
         </div>
       </section>
-      <footer className="bg-surface px-4 py-10 transition-colors md:px-8">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-2xl font-semibold tracking-tight text-ink">Ivan Veremchuk</p>
-          <p className="mt-2 text-sm text-muted">
-            Etobicoke, Toronto ·{' '}
+      <footer className="px-4 pb-10 md:px-8">
+        <div className="mx-auto max-w-5xl text-sm text-muted">
+          <p>
+            Ivan Veremchuk · Etobicoke, Toronto ·{' '}
             <Link to="/insurance" className="underline-offset-4 hover:text-accent hover:underline">insurance</Link> ·{' '}
             <Link to="/case-study" className="underline-offset-4 hover:text-accent hover:underline">case study</Link> ·{' '}
             <Link to="/3d-work" className="underline-offset-4 hover:text-accent hover:underline">3D hobby work</Link>
           </p>
-          <p className="mt-2 text-sm text-muted">
-            This site uses Google Analytics (cookies) to count visits. No ads, and nothing is sold.
-          </p>
+          <p className="mt-2">This site uses Google Analytics (cookies) to count visits. No ads, and nothing is sold.</p>
         </div>
       </footer>
     </>

@@ -10,7 +10,7 @@
   --ink: 20 20 18;
   --muted: 86 86 80;
   --line: 222 222 215;
-  --accent: 29 78 216;
+  --accent: 44 82 150;
   --accent-ink: 255 255 255;
   color-scheme: light;
 }
@@ -21,7 +21,7 @@ html.dark {
   --ink: 236 235 231;
   --muted: 162 162 155;
   --line: 44 48 55;
-  --accent: 143 176 255;
+  --accent: 160 184 228;
   --accent-ink: 14 16 19;
   color-scheme: dark;
 }

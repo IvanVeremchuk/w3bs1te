@@ -44,31 +44,28 @@ export default function WindowsSite() {
 
       <main className="px-4 pb-20 md:px-8">
         <article className="mx-auto max-w-3xl">
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+          <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
             Window and door replacement
           </h1>
-          <p className="mt-5 text-lg leading-relaxed md:text-xl">
+          <p className="mt-4 text-lg leading-relaxed">
             {TOWNS} only. I&apos;m Ivan, a window and door installer with a year of install work behind me. Small jobs
             on houses, ground floor, same-size openings.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <a
               href={`tel:${CLIENT_PHONE}`}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-accent-ink transition-transform duration-150 active:scale-[0.97]"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-accent px-5 font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
             >
               Call or text {CLIENT_PHONE_DISPLAY}
             </a>
-            <a
-              href={mailto}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-ink/[0.07] px-6 font-semibold text-ink transition-transform duration-150 hover:bg-ink/[0.12] active:scale-[0.97]"
-            >
-              Email me
+            <a href={mailto} className="inline-flex items-center font-medium text-accent underline-offset-4 hover:underline">
+              or email me
             </a>
           </div>
 
-          <section className="mt-14">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">What I do</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+          <section className="mt-12">
+            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">What I do</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
               <li>Replace windows and doors in the same opening and size: you buy the unit, or I order it for you</li>
               <li>Entry, patio and interior doors</li>
               <li>Insulate, seal and finish the trim</li>
@@ -79,28 +76,28 @@ export default function WindowsSite() {
             </p>
           </section>
 
-          <section className="mt-14">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Prices</h2>
+          <section className="mt-12">
+            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">Prices</h2>
             <p className="mt-2 text-muted">Labour, plus HST.</p>
             <dl className="mt-5 rounded-2xl bg-surface p-5 md:p-6">
               {prices.map(([what, price]) => (
                 <div key={what} className="flex flex-col gap-1 py-2 sm:flex-row sm:justify-between sm:gap-6">
                   <dt className="leading-relaxed">{what}</dt>
-                  <dd className="font-semibold tabular-nums sm:text-right">{price}</dd>
+                  <dd className="tabular-nums sm:text-right">{price}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-5 text-lg leading-relaxed">
+            <p className="mt-5 leading-relaxed">
               Send a photo of the window or door, its size and your town, and I&apos;ll confirm the price:{' '}
-              <a href={`tel:${CLIENT_PHONE}`} className="font-semibold text-accent underline-offset-4 hover:underline">
+              <a href={`tel:${CLIENT_PHONE}`} className="font-medium text-accent underline-offset-4 hover:underline">
                 {CLIENT_PHONE_DISPLAY}
               </a>
               .
             </p>
           </section>
 
-          <section className="mt-14">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">My own work</h2>
+          <section className="mt-12">
+            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">My own work</h2>
             <p className="mt-2 leading-relaxed text-muted">
               House framing I did in 2025. Before-and-after photos of window jobs will go here after the first jobs.
             </p>
@@ -111,7 +108,7 @@ export default function WindowsSite() {
             </div>
           </section>
 
-          <p className="mt-14 leading-relaxed text-muted">
+          <p className="mt-12 leading-relaxed text-muted">
             Hiring an installer, or need an AI video for your business? See the{' '}
             <Link to="/" className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
               home page

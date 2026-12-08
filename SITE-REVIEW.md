@@ -45,3 +45,10 @@ After (local build): `site-review/after-desktop.jpg`, `site-review/after-phone.j
 - No horizontal scroll at 375px on /, /windows, /insurance, /case-study, /3d-work. No console errors.
 - Design inspector: 9 FAIL → 2 on the homepage. Left on purpose: "few pictures" (only his own photos, no stock) and "no motion" (kept plain). Existing colours and font kept.
 - Before deploying: check that (437) 524-1017 actually rings and the AI answers. On Dec 6 it was not deployed yet.
+
+## Dec 8, later: "make website more low key" (Ivan)
+
+Made quieter: headline 36px instead of 72px, photo 128px, no boxed blocks or cards, prices in plain grey text,
+calmer blue (#2c5296), plain links instead of most buttons. One filled button per visitor:
+"Email me about a job" and "Call or text (437) 524-1017". Wording shortened, with no claims.
+The inspector now flags "no dominant element" and "no button on the first screen". Both are on purpose, for the low-key look.
